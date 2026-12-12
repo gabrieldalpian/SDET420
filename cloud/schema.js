@@ -4,6 +4,7 @@
  * Used by server/scripts/setup-backend.mjs (creates classes, CLPs, indexes) and
  * server/scripts/schema-doc.mjs (writes docs/planning/2-database-schema.md).
  *
+ * createdAt cannot be indexed through the schema API, so it is left out.
  * Field: [type, description]. Pointer types are written "*ClassName".
  */
 
@@ -49,8 +50,9 @@ const classes = {
       alerts: ['Object', '`push`, `trip_reminder`, `weather_alert`, `budget_warning`, `trip_invitation`, `itinerary_ready`, `announcement` → boolean'],
       pace: ['String', '`relaxed`, `balanced` or `packed`'],
       units: ['String', '`metric` or `imperial`'],
+      uniqueKey: ['String', 'User id. One row per user'],
     },
-    indexes: { user: { _p_user: 1 } },
+    indexes: { user: { _p_user: 1 }, uniqueKey: { uniqueKey: 1 } },
   },
   Destination: {
     about: 'A city from the geocoding API, enriched with Wikipedia text and photo.',
@@ -234,7 +236,7 @@ const classes = {
       sentAt: ['Date', ''],
       receiptsCheckedAt: ['Date', ''],
     },
-    indexes: { dedupeKey: { dedupeKey: 1 }, recipient_created: { _p_recipient: 1, _created_at: -1 }, pushStatus: { pushStatus: 1 } },
+    indexes: { dedupeKey: { dedupeKey: 1 }, recipient: { _p_recipient: 1 }, pushStatus: { pushStatus: 1 } },
   },
   DeviceToken: {
     about: 'Expo push token of a device.',
@@ -276,7 +278,7 @@ const classes = {
       durationMs: ['Number', ''],
       error: ['String', ''],
     },
-    indexes: { api_created: { api: 1, _created_at: -1 }, created: { _created_at: -1 } },
+    indexes: { api: { api: 1 } },
   },
   AppConfig: {
     about: 'One row with the admin settings. Extra class.',
@@ -289,7 +291,6 @@ const classes = {
     clp: SERVER_ONLY,
     access: 'Server only',
     fields: { admin: ['*_User', ''], action: ['String', ''], target: ['String', ''], details: ['Object', ''] },
-    indexes: { created: { _created_at: -1 } },
   },
   JobRun: {
     about: 'Result of each scheduled job run. Extra class.',
@@ -303,7 +304,6 @@ const classes = {
       stats: ['Object', ''],
       finishedAt: ['Date', ''],
     },
-    indexes: { created: { _created_at: -1 } },
   },
 };
 

@@ -15,6 +15,8 @@ Checked live on 2026-12-12. All are free and need no key. All calls are made by 
 
 ## What testing showed
 - **Overpass is often at capacity.** `overpass-api.de` answered 502 on most tries, and two mirrors returned **HTTP 200 with an HTML error page**. So: check that the body is JSON, reject `remark: runtime error`, try mirrors within a time budget, then fall back to Wikipedia GeoSearch. Results from the fallback are cached for 1 day instead of 30 so Overpass is tried again.
+- **Wikimedia allows 10 requests a minute** (all its sites together) unless the User-Agent has contact details, then 200. Found by a live run that stubs had hidden. So: at most 5 batched requests per new city, our own counter that stops at 9, and an admin setting *API contact URL*. If popularity or photos are missing, sights are shown anyway and completed 30 minutes later.
+- The fallback uses Wikipedia search with `nearcoord:` sorted by incoming links, which returns the famous places first.
 - Frankfurter **v1** has about 30 currencies, **v2** over 200 (and some crypto). We use v2 and keep only real currencies.
 - Open-Meteo returns at most 16 days. Trips later than that are planned without weather.
 

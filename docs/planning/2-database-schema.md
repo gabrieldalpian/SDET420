@@ -46,8 +46,9 @@ One row per user.
 | alerts | Object | `push`, `trip_reminder`, `weather_alert`, `budget_warning`, `trip_invitation`, `itinerary_ready`, `announcement` → boolean |
 | pace | String | `relaxed`, `balanced` or `packed` |
 | units | String | `metric` or `imperial` |
+| uniqueKey | String | User id. One row per user |
 
-Indexes: `{_p_user:1}`
+Indexes: `{_p_user:1}`, `{uniqueKey:1}`
 
 ## Destination
 A city from the geocoding API, enriched with Wikipedia text and photo.  
@@ -241,7 +242,7 @@ History of every alert, sent or not.
 | sentAt | Date |  |
 | receiptsCheckedAt | Date |  |
 
-Indexes: `{dedupeKey:1}`, `{_p_recipient:1,_created_at:-1}`, `{pushStatus:1}`
+Indexes: `{dedupeKey:1}`, `{_p_recipient:1}`, `{pushStatus:1}`
 
 ## DeviceToken
 Expo push token of a device.  
@@ -286,7 +287,7 @@ One row per real call to an external API. Extra class for the admin monitor.
 | durationMs | Number |  |
 | error | String |  |
 
-Indexes: `{api:1,_created_at:-1}`, `{_created_at:-1}`
+Indexes: `{api:1}`
 
 ## AppConfig
 One row with the admin settings. Extra class.  
@@ -308,8 +309,6 @@ Audit trail of admin actions. Extra class.
 | target | String |  |
 | details | Object |  |
 
-Indexes: `{_created_at:-1}`
-
 ## JobRun
 Result of each scheduled job run. Extra class.  
 **Row access:** Server only. **Client writes:** none.
@@ -322,5 +321,3 @@ Result of each scheduled job run. Extra class.
 | summary | String |  |
 | stats | Object |  |
 | finishedAt | Date |  |
-
-Indexes: `{_created_at:-1}`

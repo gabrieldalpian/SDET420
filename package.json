@@ -1,0 +1,14 @@
+{
+  "name": "tripsmart",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix mobile install && npm --prefix admin install",
+    "backend": "npm --prefix server start",
+    "mobile": "npm --prefix mobile start",
+    "admin": "npm --prefix admin run dev",
+    "test": "npm --prefix server test && npm --prefix mobile test",
+    "check": "npm --prefix mobile run check && npm --prefix admin run check",
+    "smoke": "npm --prefix server run smoke"
+  }
+}
