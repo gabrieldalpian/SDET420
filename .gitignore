@@ -1,0 +1,25 @@
+node_modules/
+dist/
+web-build/
+.expo/
+expo-env.d.ts
+/mobile/ios
+/mobile/android
+.DS_Store
+*.log
+*.tsbuildinfo
+# secrets: never commit
+.env
+.env.*
+!.env.example
+google-services.json
+*.p8
+*.p12
+*.jks
+*.keystore
+*service-account*.json
+# local backend data
+/server/.data/
+/server/.outbox/
+.parse.local
+.parse.project
