@@ -30,6 +30,7 @@ const SETTINGS = {
   pushEnabled: [true, bool, 'Push enabled'],
   requireVerifiedEmail: [false, bool, 'Require verified e-mail for invitations'],
   apiContact: ['', (v) => v === '' || (typeof v === 'string' && v.length <= 200 && /^https:\/\/[^\s()]+$/.test(v)), 'API contact URL (https)'],
+  overpassUrl: ['', (v) => v === '' || (typeof v === 'string' && v.length <= 200 && /^https:\/\/[\w-]+(\.[\w-]+)+(:\d+)?\/[^\s]*$/.test(v)), 'Overpass server (https address)'],
   simulateFailures: [[], (v) => Array.isArray(v) && v.every((a) => API_NAMES.includes(a)), 'Simulated failures'],
   featured: [FEATURED, (v) => Array.isArray(v) && v.length > 0 && v.length <= 40 && v.every((f) => f
     && typeof f.name === 'string' && f.name.length <= 60 && /^[A-Z]{2}$/.test(f.countryCode) && Array.isArray(f.tags)), 'Featured cities'],

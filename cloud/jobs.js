@@ -26,7 +26,7 @@ async function sendTripReminders() {
     stats.sent += created;
     stats.duplicates += results.length - created;
   }
-  return { stats, summary: `${stats.trips} trip(s) start within ${reminderDays} days: ${stats.sent} reminder(s) created, ${stats.duplicates} already sent.` };
+  return { stats, summary: `Trips starting within ${reminderDays} days: ${stats.trips}. Reminders created: ${stats.sent}, already sent: ${stats.duplicates}.` };
 }
 
 /** Every 3 hours. Trips that are under way tomorrow get one alert per person per day. */
@@ -44,7 +44,7 @@ async function checkWeatherForTrips() {
       stats.duplicates += r.duplicates;
     } catch (_) { stats.failed++; } // one city without weather must not stop the others
   }
-  return { stats, summary: `${stats.trips} trip(s) checked: ${stats.adverse} with adverse weather tomorrow, ${stats.sent} alert(s) created, ${stats.duplicates} already sent, ${stats.failed} failed.` };
+  return { stats, summary: `Trips checked: ${stats.trips}, with adverse weather tomorrow: ${stats.adverse}. Alerts created: ${stats.sent}, already sent: ${stats.duplicates}, failed: ${stats.failed}.` };
 }
 
 /** Every 30 minutes. Delivery receipts, then housekeeping of logs and expired cache. */
@@ -59,7 +59,7 @@ async function checkPushReceipts() {
     cleaned += old.length;
   }
   const stats = { ...receipts, cleaned };
-  return { stats, summary: `${stats.checked} receipt(s) checked: ${stats.delivered} delivered, ${stats.failed} failed, ${stats.waiting} waiting. ${cleaned} old row(s) removed.` };
+  return { stats, summary: `Receipts checked: ${stats.checked}, delivered: ${stats.delivered}, failed: ${stats.failed}, waiting: ${stats.waiting}. Old rows removed: ${cleaned}.` };
 }
 
 const JOBS = { sendTripReminders, checkTripWeather: checkWeatherForTrips, checkPushReceipts };

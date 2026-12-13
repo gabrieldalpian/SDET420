@@ -7,14 +7,14 @@ export function mapHtml({ points, center, line, dark }: MapProps): string {
   // "<" is escaped so a place name can never close the script tag.
   const data = JSON.stringify({ points, center: [center.longitude, center.latitude], line: !!line }).replace(/</g, '\\u003c');
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@${VERSION}/dist/maplibre-gl.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://unpkg.com/maplibre-gl@${VERSION}/dist/maplibre-gl.css">
 <style>html,body,#map{height:100%;margin:0;background:${dark ? '#17211D' : '#E9EDE8'}}
 .pin{min-width:28px;height:28px;padding:0 6px;box-sizing:border-box;border-radius:8px;border:2px solid #fff;color:#fff;font:700 14px/24px system-ui,sans-serif;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:pointer}
 .pin.on{outline:3px solid #FFCB05;z-index:5}
 #msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:15px system-ui,sans-serif;color:${dark ? '#A3B3AB' : '#566660'};padding:24px;text-align:center}</style></head>
 <body><div id="map"></div><div id="msg">Loading map</div>
-<script src="https://unpkg.com/maplibre-gl@${VERSION}/dist/maplibre-gl.js"></script>
 <script>
+function start(){
 const D=${data},msg=document.getElementById('msg');
 const post=(m)=>{const s=JSON.stringify(m);if(window.ReactNativeWebView)window.ReactNativeWebView.postMessage(s);else parent.postMessage(s,'*')};
 const pins={};
@@ -34,6 +34,7 @@ if(D.points.length>1)map.fitBounds(box,{padding:50,maxZoom:15,duration:0});else 
 map.on('click',()=>{select(null);post({type:'select',id:null})});
 window.show=(id)=>{select(id);const p=D.points.find(x=>x.id===id);if(p)map.easeTo({center:[p.longitude,p.latitude]})};
 window.addEventListener('message',(e)=>{if(typeof e.data==='string'&&e.data.startsWith('show:'))window.show(e.data.slice(5))});
-}
-</script></body></html>`;
+}}
+</script>
+<script async onload="start()" onerror="start()" src="https://unpkg.com/maplibre-gl@${VERSION}/dist/maplibre-gl.js"></script></body></html>`;
 }

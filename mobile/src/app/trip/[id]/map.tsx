@@ -2,6 +2,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DayStrip } from '@/components/day-strip';
 import { TripMap } from '@/components/map';
@@ -17,6 +18,7 @@ import { useTheme } from '@/theme';
 export default function MapScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { c } = useTheme();
+  const { bottom } = useSafeAreaInsets();
   const state = useCloud<Itinerary>('getItinerary', { tripId: id });
   const [date, setDate] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -30,7 +32,7 @@ export default function MapScreen() {
     <Screen title="Map" subtitle={state.data?.trip.title} scroll={false}>
       <Async state={state} loading="Opening the map">
         {(d) => (
-          <View style={{ flex: 1 }}>
+          <View style={{ flex: 1, paddingBottom: bottom }}>
             <View style={{ paddingHorizontal: 20, paddingBottom: 12, gap: 8 }}>
               <DayStrip all days={d.days.map((x) => ({ date: x.date, wet: x.weather?.wet }))} value={date} onChange={(v) => { setDate(v); setSelected(null); }} />
               <T kind="small" tone="muted">{stops.length ? (date ? `${plural(stops.length, 'stop')}, numbered in order` : `${plural(stops.length, 'stop')}, labelled with the day of the month`) : 'No stops with a location on this day'}</T>
@@ -39,7 +41,7 @@ export default function MapScreen() {
               {destination ? <TripMap points={points} center={center} line={!!date} dark={c.dark} selectedId={selected} onSelect={setSelected} /> : null}
             </View>
             {a ? (
-              <View style={{ padding: 16, paddingBottom: 28 }}>
+              <View style={{ padding: 16 }}>
                 <Card>
                   <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
                     <Pictogram icon={place(a.category).icon} color="brown" />

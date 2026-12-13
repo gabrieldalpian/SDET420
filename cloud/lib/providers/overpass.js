@@ -1,15 +1,18 @@
 'use strict';
 /** Overpass: points of interest from OpenStreetMap. https://wiki.openstreetmap.org/wiki/Overpass_API */
 const { fetchJson, upstreamError } = require('../http');
+const { getConfig } = require('../config');
 
-/** Public servers. The main one is often full, so others follow. */
+/**
+ * Independent public servers. Not overpass-api.de: during development it answered that our queries are
+ * permanently banned and asked us to use an own or a commercial server. Do not add it back.
+ * The admin setting "Overpass server" puts your own server first.
+ */
 const SERVERS = [
-  'https://overpass-api.de/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
   'https://overpass.private.coffee/api/interpreter',
-  'https://lz4.overpass-api.de/api/interpreter',
 ];
-const BUDGET_MS = 24000;
+const BUDGET_MS = 16000;
 const REST_MS = 3 * 60000;
 let restUntil = 0;
 
@@ -65,13 +68,14 @@ async function getPlaces(center, radiusKm) {
   // Every server failed a moment ago: do not make the next traveller wait for that again.
   if (Date.now() < restUntil) throw upstreamError('overpass', 'All servers failed a moment ago');
   let last = null;
-  for (const server of SERVERS) {
+  const { overpassUrl } = await getConfig();
+  for (const server of [overpassUrl, ...SERVERS].filter(Boolean)) {
     const left = deadline - Date.now();
     if (left < 3000) break;
     try {
       const json = await fetchJson('overpass', server, {
         method: 'POST', body, headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        timeoutMs: Math.min(left, 12000), retries: 0,
+        timeoutMs: Math.min(left, 10000), retries: 0,
         validate: (j) => {
           if (!Array.isArray(j.elements)) throw new Error('No elements in answer');
           if (j.remark && /error|timed out/i.test(j.remark)) throw new Error(j.remark.slice(0, 150));
