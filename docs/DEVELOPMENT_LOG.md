@@ -8,7 +8,7 @@ Tool: Claude Code (Opus 5.5) in VS Code. Times are from the session and the git 
 | 2026-12-12 | 18:08 to 18:27 | 2 to 4 Backend | Claude worked through the plan | 18 classes, Cloud Functions, jobs, local Parse Server, 48 tests | Empty fields were reported as changed on sign-up: skipped. An ACL made from an id was ignored: built by hand. Wikipedia limit of 10 requests a minute, hidden by stubs, found by the live run: requests grouped and counted | `0e1c6d1` |
 | 2026-12-12 | 18:27 to 19:05 | 5 to 7 App | Continue | 30 screens, offline copies, dark mode, tests, native check on iOS | Blank screen after registering, lost links, offline not recognised, demolished palace in a plan. See "Found by testing" in [TEST_RESULTS.md](TEST_RESULTS.md) | `e066720` |
 | 2026-12-12 | 19:05 to 19:29 | 8 Admin | Continue | 8 screens, checked by clicking through | Overpass had refused this connection for good. Removed that operator, added a setting for an own server | `7bdb2de` |
-| 2026-12-12 | from 19:29 | 9 Verification | Continue | Journey test, documents, evidence | | see `git log` |
+| 2026-12-12 | 19:29 to 19:39 | 9 Verification | Continue | Journey test (35 steps), documents, evidence, fresh clone installed and tested | Dates in the journey test were fixed to December: now counted from today | `2f8f459` |
 
 ## My work
 The assignment asks for at least 10 documented hours. The rows above are machine time and do not reach that. Add a row for each session of your own, with real times: reading and changing code, deploying, testing on the phone, recording the video.
