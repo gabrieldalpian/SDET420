@@ -47,7 +47,7 @@ async function checkWeatherForTrips() {
   return { stats, summary: `Trips checked: ${stats.trips}, with adverse weather tomorrow: ${stats.adverse}. Alerts created: ${stats.sent}, already sent: ${stats.duplicates}, failed: ${stats.failed}.` };
 }
 
-/** Every 30 minutes. Delivery receipts, then housekeeping of logs and expired cache. */
+/** Every hour. Delivery receipts, then housekeeping of logs and expired cache. */
 async function checkPushReceipts() {
   const receipts = await checkReceipts();
   const { logRetentionDays } = await getConfig();

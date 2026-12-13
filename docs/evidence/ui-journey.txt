@@ -1,0 +1,53 @@
+# UI journey: npm run journey, 2026-12-12 19:37
+# Real app (web build) + local backend + real travel APIs
+
+ok   register: validation 
+ok   register 
+ok   new trip via search 
+ok   pick city 
+ok   empty dates refused 
+ok   dates 
+ok   create trip 
+ok   generate form 
+ok   generate running 
+ok   generate done  Plan is ready  12 stops over 3 days in Porto.  12 new stops Chosen from Wikipedia  Indoor stops on 16 Dec Rain is likely See the plan
+ok   see plan 
+ok   edit day 
+ok   move down true
+ok   add activity 
+ok   remove asks first 
+     log: DIALOG Remove this activity?
+
+Port wine tasting, 19:00 | DIALOG Remove this activity?
+
+Port wine tasting, 19:00
+ok   back to trip 
+ok   add expense in GBP 83% of the budget / You passed 80% of the budget. Everyone in the trip was told once.
+ok   packing 
+ok   packing persists after restart 
+ok   invite self refused  Companions Porto trip  Dora Lima (you) Owner  You are already in this trip. Invite someone E-mail They can Edit the plan Only view Editors change the itinerary and packing list and add expenses. Only you can change dates, budget and people.  Send invitation
+ok   invite 
+ok   alerts 
+ok   alert opens screen /trip/rRM8cb74i6/budget
+ok   offline: saved copy  Porto trip   You are offline. Saved just now. Retry Porto Portugal 1 day 14–16 Dec, 3 days  83% of the budget is used. Open  Itinerary 12 stops in 3 days  Map All stops by day  Budget 42.37 USD left  Weather 6° to 15°, 1 wet day  Packing 1 of 21 packed  Companions 1 invitation o
+ok   online again 
+ok   weather check Wed 16 Dec: rain expected (87% chance). Pack an umbrella and check your indoor options.
+ok   settings toggle + dark 
+ok   settings persist All notifications:true, Trip reminders:true, Weather alerts:false, Budget warnings:true, Invitations:true, Itinerary ready:true, Announcements:true
+ok   test push without device No phone is registered for this account yet.
+ok   sign out 
+     log: DIALOG Sign out?
+
+This phone stops receiving alerts for your trips.
+ok   wrong password 
+ok   sign in again 
+ok   delete trip 
+     log: DIALOG Delete this trip?
+
+The plan, expenses and packing list are deleted for everyone in the trip. This cannot be undone.
+ok   deleted trip link  Trip  This did not load Trip not found.  Try again
+ok   reset password  Reset password We send you a link to choose a new password.  If dora.mxl4559j@example.com has an account, the link is on its way. Check the spam folder too. Back to sign in Use another e-mail
+     log: DIALOG Sign out?
+
+This phone stops receiving alerts for your trips.
+All 35 steps passed

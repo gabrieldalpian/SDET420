@@ -9,6 +9,9 @@
     "admin": "npm --prefix admin run dev",
     "test": "npm --prefix server test && npm --prefix mobile test",
     "check": "npm --prefix mobile run check && npm --prefix admin run check",
-    "smoke": "npm --prefix server run smoke"
+    "smoke": "npm --prefix server run smoke",
+    "deploy": "bash scripts/deploy.sh",
+    "setup": "npm --prefix server run setup",
+    "journey": "npm --prefix mobile run journey"
   }
 }

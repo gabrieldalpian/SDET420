@@ -13,7 +13,8 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint",
-    "test": "jest"
+    "test": "jest",
+    "journey": "expo export -p web && node e2e/journey.mjs"
   },
   "jest": {
     "preset": "jest-expo",

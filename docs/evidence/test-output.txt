@@ -1,0 +1,83 @@
+> tripsmart@1.0.0 test
+> npm --prefix server test && npm --prefix mobile test
+> tripsmart-server@1.0.0 test
+> npm run test:unit && npm run test:integration
+> tripsmart-server@1.0.0 test:unit
+> node --test --test-reporter=spec "test/unit/*.test.mjs"
+✔ Wikipedia fallback: real articles land in the right category (3.183399ms)
+✔ Wikipedia text: pronunciation is removed, long text ends at a sentence (0.517257ms)
+✔ Overpass: categories, centre of ways, skips closed places (1.090795ms)
+✔ fills every day up to the limit and never repeats a sight (5.514939ms)
+✔ no overlaps, inside the day, with travel time between stops (4.238287ms)
+✔ interests change what is chosen (5.078674ms)
+✔ rainy days get indoor stops; unknown days are marked as unknown (1.391904ms)
+✔ days group nearby sights (0.800257ms)
+✔ plans around activities a person added (0.727244ms)
+✔ a kept sight is not planned a second time (1.590333ms)
+✔ few sights are spread over the days; none gives an empty plan (1.394445ms)
+✔ orderStops never makes the route longer than the given one (1.553532ms)
+✔ findOverlap ignores stops that only touch (0.486122ms)
+✔ money: converts between currencies with different decimals (1.181988ms)
+✔ money: threshold is exact at 80 % (0.360827ms)
+✔ money: formats and validates (0.398211ms)
+✔ dates: calendar days survive month ends, leap years and DST (1.714528ms)
+✔ dates: today depends on the time zone (23.597001ms)
+✔ weather: wet day rules (0.307852ms)
+✔ weather: adverse conditions, worst first (1.621963ms)
+✔ packing: follows forecast, length and interests (3.085444ms)
+✔ geo: distance and travel time (0.546856ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.19509
+> tripsmart-server@1.0.0 test:integration
+> node --test --test-reporter=spec --test-concurrency=1 "test/integration/*.test.mjs"
+✔ account: register, sign in, reset password, sign out (6435.139187ms)
+✔ account: nobody can list accounts or change protected fields (284.919791ms)
+✔ discovery: search a real city, filter, open it, rank sights (328.007044ms)
+✔ favourites: saving twice at the same moment keeps one row (200.925434ms)
+✔ trip: input is validated on the server (131.071128ms)
+✔ itinerary: generate, persist, edit, keep manual stops, optimise (796.835213ms)
+✔ itinerary: dates beyond the forecast are planned without weather (219.55882ms)
+✔ trip dates: plan moves along, and losing days needs confirmation (332.580876ms)
+✔ budget: currencies, totals after add/edit/delete, one warning at 80 % (480.204107ms)
+✔ packing: suggestions, completed state persists, manual items survive (304.40812ms)
+✔ companions: strangers see nothing, invite, roles, removal (6451.594403ms)
+✔ companions: an invitation waits for someone who signs up later (301.381729ms)
+✔ push: opt-out, dead tokens, device moves to the next account, receipts (660.793404ms)
+✔ jobs: reminders and weather alerts go out once (734.172409ms)
+✔ trip: deleting removes everything that belongs to it (559.240297ms)
+✔ cache: the second request does not call the API (5847.054302ms)
+✔ API down with an old copy: old data, marked stale with its time (629.217339ms)
+✔ API down without a copy: readable error 1001, then recovery (542.962199ms)
+✔ Overpass down: sights come from Wikipedia instead (159.921959ms)
+✔ trip pages still open when weather and holidays are down (762.76789ms)
+✔ admin: the server rejects everyone else (219.585503ms)
+Error: unauthorized: master key is required
+    at promiseEnforceMasterKeyAccess (~/Desktop/TripSmart/server/node_modules/parse-server/lib/middlewares.js:482:19)
+    at ~/Desktop/TripSmart/server/node_modules/parse-server/lib/PromiseRouter.js:74:20
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+✔ admin: broadcast needs confirmation, is logged, and a double click sends once (573.742048ms)
+✔ admin: disabling an account signs it out and blocks sign-in (5989.292035ms)
+✔ admin: trips show metadata only (256.02257ms)
+✔ admin: settings are validated and change behaviour; failures can be simulated (505.055142ms)
+✔ admin: can run a job and see the result (392.256425ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41607.949783
+> tripsmart-mobile@1.0.0 test
+> jest
+Test Suites: 4 passed, 4 total
+Tests:       17 passed, 17 total
+Snapshots:   0 total
+Time:        3.573 s, estimated 15 s
+Ran all test suites.
