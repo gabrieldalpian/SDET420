@@ -90,6 +90,7 @@ A point of interest near a destination.
 | indoor | Boolean | Good for rainy days |
 | interests | Array | Interests it matches |
 | popularity | Number | Number of Wikipedia language editions |
+| hidden | Boolean | No longer listed by the source. Kept because trips may point at it |
 | wikidataId | String |  |
 | wikiTitle | String | English article title |
 | summary | String | Short description |

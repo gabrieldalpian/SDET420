@@ -137,7 +137,7 @@ const FRESH_DAYS = { overpass: 30, wikipedia: 1, 'overpass-partial': 1 / 48, 'wi
  * Returns { rows, source, fetchedAt, stale }.
  */
 async function loadAttractions(destination, { refresh = false } = {}) {
-  const existing = () => query('Attraction').equalTo('destination', destination).descending('popularity').limit(200).find(MASTER);
+  const existing = () => query('Attraction').equalTo('destination', destination).notEqualTo('hidden', true).descending('popularity').limit(200).find(MASTER);
   const stored = destination.get('attractionsSource') || '';
   const source = stored.split('-')[0];
   if (!refresh && !older(destination.get('attractionsFetchedAt'), FRESH_DAYS[stored] || 0)) {
@@ -171,7 +171,7 @@ async function loadAttractions(destination, { refresh = false } = {}) {
     const row = known.get(p.sourceId) || knownItem.get(p.wikidataId) || new Parse.Object('Attraction');
     const kind = CATEGORIES[p.category];
     row.set({
-      ...p, destination, indoor: kind.indoor, interests: kind.interests,
+      ...p, destination, hidden: false, indoor: kind.indoor, interests: kind.interests,
       address: p.address || row.get('address') || '', openingHours: p.openingHours || row.get('openingHours') || '',
       website: p.website || row.get('website') || '', summary: p.summary || row.get('summary') || '',
       imageUrl: p.imageUrl || row.get('imageUrl') || '', wikiTitle: p.wikiTitle || row.get('wikiTitle') || '',
@@ -180,6 +180,10 @@ async function loadAttractions(destination, { refresh = false } = {}) {
     return row;
   });
   const unique = [...new Set(rows)];
+  // Sights the source no longer lists (closed, or sorted out by better rules) leave the lists but stay in saved trips.
+  const gone = complete ? [...new Set([...known.values(), ...knownItem.values()])].filter((row) => !unique.includes(row) && !row.get('hidden')) : [];
+  gone.forEach((row) => row.set('hidden', true));
+  if (gone.length) await Parse.Object.saveAll(gone, MASTER);
   for (let i = 0; i < unique.length; i += 50) await Parse.Object.saveAll(unique.slice(i, i + 50), MASTER);
   const now = new Date();
   await destination.save({ attractionsFetchedAt: now, attractionsSource: complete ? used : `${used}-partial` }, MASTER);
