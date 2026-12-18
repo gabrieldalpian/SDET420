@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 unset NODE_TLS_REJECT_UNAUTHORIZED
 B4A="${B4A:-$(command -v b4a || echo "$HOME/.local/bin/b4a")}"
 [ -x "$B4A" ] || { echo "Back4App CLI not found. Install it: curl https://raw.githubusercontent.com/back4app/parse-cli/back4app/installer.sh | sudo /bin/bash"; exit 1; }
-ls -a deploy/.parse.* >/dev/null 2>&1 || { echo "deploy/ is not linked to an app yet. Run: \"$B4A\" new --loc deploy"; exit 1; }
+ls -a deploy/.parse.* >/dev/null 2>&1 || [ -f deploy/config/global.json ] || { echo "deploy/ is not linked to an app yet. Run: \"$B4A\" new --loc deploy"; exit 1; }
 mkdir -p deploy/cloud deploy/public
 rsync -a --delete cloud/ deploy/cloud/
 if [ "${1:-}" = "--admin" ]; then

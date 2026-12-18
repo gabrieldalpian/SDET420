@@ -31,7 +31,7 @@ Fill this in after deploying. Do not tick a row without a picture or recording.
 
 | Check | Date | Result | Evidence |
 |---|---|---|---|
-| `npm run smoke` against Back4App | | | |
+| `npm run smoke` against Back4App | 2026-12-18 | 14 of 14 steps passed, Parse Server 8.6.117 | [evidence/live-run.md](evidence/live-run.md) |
 | Schedules visible in Back4App, first automatic run in `JobRun` | | | |
 | Push on a locked phone | | | |
 | Tapping the push opens the trip | | | |

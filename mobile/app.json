@@ -2,6 +2,7 @@
   "expo": {
     "name": "TripSmart",
     "slug": "tripsmart",
+    "owner": "gabrieldalpiann",
     "scheme": "tripsmart",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -25,6 +26,7 @@
       "expo-image",
       "expo-status-bar",
       "expo-web-browser"
-    ]
+    ],
+    "extra": { "eas": { "projectId": "d03f9e88-2561-487a-ad84-3d6215de406e" } }
   }
 }

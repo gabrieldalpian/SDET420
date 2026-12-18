@@ -25,11 +25,16 @@ npm run admin                           # terminal 3, http://localhost:5199
 Details, phone setup and troubleshooting: [RUNNING.md](RUNNING.md).
 
 ## Deploy to Back4App
-1. **Create an app** at back4app.com with Parse Server **7.5**. Copy the keys from *App Settings > Security & Keys*.
+1. **Create an app** at back4app.com with Parse Server **7.5 or 8.6** (the live app runs 8.6). Copy the keys from *App Settings > Security & Keys*.
 2. **Keys.** Copy `server/.env.example` to `server/.env` and fill in all four lines. This is the only place for the master key, and git ignores the file.
 3. **Link a folder** (asks which app to use, choose the existing one):
    ```bash
    b4a new --loc deploy
+   ```
+   No Back4App account key? Put the app's own keys in `deploy/config/global.json` instead. Git ignores the folder, because this file holds the master key:
+   ```json
+   { "global": { "parseVersion": "latest" },
+     "applications": { "TripSmart": { "applicationId": "...", "masterKey": "..." }, "_default": { "link": "TripSmart" } } }
    ```
 4. **Deploy the Cloud Code, then create classes, permissions, indexes and schedules:**
    ```bash
