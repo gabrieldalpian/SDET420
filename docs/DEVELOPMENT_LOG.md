@@ -9,6 +9,7 @@ Tool: Claude Code (Opus 5.5) in VS Code. Times are from the session and the git 
 | 2026-12-12 | 18:27 to 19:05 | 5 to 7 App | Continue | 30 screens, offline copies, dark mode, tests, native check on iOS | Blank screen after registering, lost links, offline not recognised, demolished palace in a plan. See "Found by testing" in [TEST_RESULTS.md](TEST_RESULTS.md) | `e066720` |
 | 2026-12-12 | 19:05 to 19:29 | 8 Admin | Continue | 8 screens, checked by clicking through | Overpass had refused this connection for good. Removed that operator, added a setting for an own server | `7bdb2de` |
 | 2026-12-12 | 19:29 to 19:39 | 9 Verification | Continue | Journey test (35 steps), documents, evidence, fresh clone installed and tested | Dates in the journey test were fixed to December: now counted from today | `2f8f459` |
+| 2026-12-18 | 12:36 to 12:44 | 10 Deployment | "why dont u do all this" (deploy to Back4App) | Classes, Cloud Code and 3 schedules on Back4App, live run 14 of 14, both clients switched over | The saved Back4App CLI login had expired: linked with the app's own keys instead | `a4f5f59` |
 
 ## My work
 The assignment asks for at least 10 documented hours. The rows above are machine time and do not reach that. Add a row for each session of your own, with real times: reading and changing code, deploying, testing on the phone, recording the video.
