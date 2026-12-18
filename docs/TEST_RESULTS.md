@@ -1,6 +1,6 @@
 # Test results
 
-Run on 2026-12-12 on macOS, Node 22, against the local Parse Server 7.5. Full output: [evidence/test-output.txt](evidence/test-output.txt), [evidence/ui-journey.txt](evidence/ui-journey.txt), [evidence/live-run.md](evidence/live-run.md).
+Run on 2026-12-12 on macOS, Node 22, against the local Parse Server 7.5. Full output: [evidence/test-output.txt](evidence/test-output.txt), [evidence/ui-journey.txt](evidence/ui-journey.txt). The live run was repeated on 2026-12-18 on Back4App: [evidence/live-run.md](evidence/live-run.md).
 
 | Suite | Command | Result |
 |---|---|---|
@@ -21,10 +21,10 @@ Run on 2026-12-12 on macOS, Node 22, against the local Parse Server 7.5. Full ou
 | Expenses in several currencies, right totals, threshold alert | Passed | Journey (GBP in a USD trip); `budget: currencies, totals after add/edit/delete, one warning at 80 %` |
 | Packing list with saved ticks | Passed | Journey: page reloaded, ticks and own item still there |
 | Invite a second user, strangers blocked | Passed | `companions: strangers see nothing, invite, roles, removal` |
-| Both scheduled jobs, no duplicates | Passed locally | `jobs: reminders and weather alerts go out once`. On Back4App: **open** |
+| Both scheduled jobs, no duplicates | Passed locally | `jobs: reminders and weather alerts go out once`. On Back4App: reminder job started by hand, [no duplicate](evidence/push-run.md). Automatic runs: **open** |
 | API failure gives a usable error | Passed | [Picture](screenshots/mobile/failure-weather-service-down.png); 5 failure tests |
 | Admin can enter, others are rejected | Passed | [Picture](screenshots/admin/1-login-rejected.png); `admin: the server rejects everyone else` |
-| Real remote push opens the right screen | **Open** | Needs a development build on a phone. So far: Expo's real service was called and rejected an unknown device as expected; the screen for each route is tested; deep links were opened in the iOS simulator |
+| Real remote push opens the right screen | Passed on an iPhone in Expo Go | [evidence/push-run.md](evidence/push-run.md). A development build, as the assignment describes, has not been tested |
 
 ## Still to be done on real infrastructure
 Fill this in after deploying. Do not tick a row without a picture or recording.
@@ -33,9 +33,9 @@ Fill this in after deploying. Do not tick a row without a picture or recording.
 |---|---|---|---|
 | `npm run smoke` against Back4App | 2026-12-18 | 14 of 14 steps passed, Parse Server 8.6.117 | [evidence/live-run.md](evidence/live-run.md) |
 | Schedules visible in Back4App, first automatic run in `JobRun` | | | |
-| Push on a locked phone | | | |
-| Tapping the push opens the trip | | | |
-| Second run of the reminder job sends nothing | | | |
+| Push on a locked phone | 2026-12-18 | Arrived on an iPhone in Expo Go | [evidence/push-run.md](evidence/push-run.md), recording to be added |
+| Tapping the push opens the trip | 2026-12-18 | The Barcelona trip opened | [evidence/push-run.md](evidence/push-run.md), recording to be added |
+| Second run of the reminder job sends nothing | 2026-12-18 | 0 created, 1 already sent | [evidence/push-run.md](evidence/push-run.md) |
 | Status *Delivered* in the admin history | | | |
 | App restarted on the phone, trip still there | | | |
 
